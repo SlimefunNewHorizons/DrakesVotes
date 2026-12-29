@@ -1,0 +1,13 @@
+name: DrakesVotes
+version: 1.0.0
+main: com.drakescraft.votes.DrakesVotes
+api-version: "1.21"
+softdepend: [VotifierPlus, Votifier, Vault, sBank, Slimefun, DrakesCrates]
+commands:
+  votos:
+    description: Sitios de voto, cooldowns y racha
+    usage: /votos [reload|simular <jugador> <sitio>]
+    aliases: [votes, dvotes]
+permissions:
+  drakesvotes.admin:
+    default: op

@@ -1,0 +1,46 @@
+# DrakesVotes: recompensas por voto con rachas. Los votos llegan por VotifierPlus (puerto 25571).
+# Nix: rellena url y service-name de cada sitio (service-name = el "serviceName" que el listado
+# envia por Votifier; mira el log "[DrakesVotes] servicio desconocido: X") y pon enabled: true.
+# Solo cuentan para el bonus semanal los sitios enabled. /votos reload aplica cambios.
+sites:
+  listado-1: { name: "Listado 1", url: "https://example.invalid/PLACEHOLDER-listado-1", service-name: "PLACEHOLDER1", cooldown-hours: 12, enabled: false }
+  listado-2: { name: "Listado 2", url: "https://example.invalid/PLACEHOLDER-listado-2", service-name: "PLACEHOLDER2", cooldown-hours: 12, enabled: false }
+  listado-3: { name: "Listado 3", url: "https://example.invalid/PLACEHOLDER-listado-3", service-name: "PLACEHOLDER3", cooldown-hours: 12, enabled: false }
+  listado-4: { name: "Listado 4", url: "https://example.invalid/PLACEHOLDER-listado-4", service-name: "PLACEHOLDER4", cooldown-hours: 12, enabled: false }
+
+timezone: America/Santiago   # el dia de la racha y la semana (lunes) se miden aqui
+rate-limit-per-minute: 30    # tope global de votos procesados por minuto (el resto se descarta y se loguea)
+processed-memory: 2000       # ids de voto recordados para no pagar dos veces el mismo voto
+
+# Dinero: online fuera del lobby = billetera de la modalidad donde esta (Vault/sBank).
+# Offline o en lobby (sin billetera) = billetera de fallback-modality (API de sBank).
+money:
+  fallback-modality: survival
+
+# %player% se sustituye por consola. Con el jugador offline se guardan y corren al entrar.
+# Items Slimefun razonables (valor casino ~ monedas; diamante = 100). Llaves: Oraculo (/oraculo givekey).
+per-vote:
+  money: 150
+  commands:
+    - "sf give %player% STEEL_INGOT 2"            # ~56
+    - "oraculo givekey %player% hercules 1"
+
+# Racha diaria (dias seguidos con al menos 1 voto). Se paga en el primer voto de cada dia.
+streak:
+  daily-money: 50          # x min(racha, cap-days)
+  cap-days: 7
+  milestones:
+    3:  { money: 300,  commands: ["sf give %player% SILVER_INGOT 4"] }                       # ~25
+    7:  { money: 1000, commands: ["sf give %player% GOLD_24K 2", "oraculo givekey %player% atenea 1"] }   # ~410
+    14: { money: 2500, commands: ["sf give %player% DAMASCUS_STEEL_INGOT 4", "oraculo givekey %player% atenea 2"] }  # ~243
+    30: { money: 6000, commands: ["sf give %player% SYNTHETIC_DIAMOND 2", "oraculo givekey %player% zeus 1"] }       # ~818
+
+# Bonus por votar en TODOS los sitios habilitados dentro de la misma semana (lunes a domingo). Una vez por semana.
+weekly-all-sites:
+  money: 800
+  commands: ["sf give %player% HARDENED_METAL_INGOT 1", "oraculo givekey %player% hermes 1"]   # ~184
+
+messages:
+  vote: "&6[Votos] &aGracias por votar en &e{site}&a! +&e{money}&a dragmas y premios. Racha: &e{streak}&a dia(s). / Thanks for voting! Streak: &e{streak}"
+  streak: "&6[Votos] &dBonus de racha de {streak} dias! / {streak}-day streak bonus!"
+  weekly: "&6[Votos] &bVotaste en todos los sitios esta semana: bonus! / Voted on every site this week: bonus!"
