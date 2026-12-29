@@ -23,10 +23,16 @@ jobs:
           distribution: temurin
           java-version: '21'
           cache: maven
-      - name: Fetch sBank API
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh release download v1.5.0 --repo SlimefunNewHorizons/sbank --pattern sBank-1.5.0.jar --dir "$RUNNER_TEMP"
+      - name: Fetch sBank source (modality API lives in the dev branch)
+        uses: actions/checkout@v4
+        with:
+          repository: SlimefunNewHorizons/sbank
+          ref: dev
+          path: sbank-src
+      - name: Build sBank
+        run: |
+          mvn -B -ntp -q -f sbank-src/pom.xml package -DskipTests
+          cp sbank-src/target/sBank-1.5.0.jar "$RUNNER_TEMP/"
       - name: Build
         run: mvn -B -ntp package -Dsbank.jar="$RUNNER_TEMP/sBank-1.5.0.jar"
       - uses: actions/upload-artifact@v4

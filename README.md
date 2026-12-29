@@ -39,7 +39,7 @@ Listings that use their own claim plugin can reuse this pipeline by making that 
 mvn package -Dsbank.jar=/path/to/sBank-1.5.0.jar
 ```
 
-The sBank jar is published in the [sbank releases](https://github.com/SlimefunNewHorizons/sbank/releases). Pushing a `v*` tag builds and publishes a release.
+Build sBank from the [`dev` branch](https://github.com/SlimefunNewHorizons/sbank/tree/dev): it holds the modality API, which the v1.5.0 release does not include. Pushing a `v*` tag builds and publishes a release.
 
 ## License
 
