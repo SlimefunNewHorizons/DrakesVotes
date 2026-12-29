@@ -1,5 +1,5 @@
 name: DrakesVotes
-version: 1.0.0
+version: 1.0.1
 main: com.drakescraft.votes.DrakesVotes
 api-version: "1.21"
 softdepend: [VotifierPlus, Votifier, Vault, sBank, Slimefun, DrakesCrates]

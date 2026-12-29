@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Fetch sBank API
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download v1.5.0 --repo SlimefunNewHorizons/sbank --pattern sBank-1.5.0.jar --dir "$RUNNER_TEMP"
+      - name: Build
+        run: mvn -B -ntp package -Dsbank.jar="$RUNNER_TEMP/sBank-1.5.0.jar"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DrakesVotes
+          path: target/DrakesVotes-*.jar
+          if-no-files-found: error

@@ -7,6 +7,8 @@ sites:
   listado-2: { name: "Listado 2", url: "https://example.invalid/PLACEHOLDER-listado-2", service-name: "PLACEHOLDER2", cooldown-hours: 12, enabled: false }
   listado-3: { name: "Listado 3", url: "https://example.invalid/PLACEHOLDER-listado-3", service-name: "PLACEHOLDER3", cooldown-hours: 12, enabled: false }
   listado-4: { name: "Listado 4", url: "https://example.invalid/PLACEHOLDER-listado-4", service-name: "PLACEHOLDER4", cooldown-hours: 12, enabled: false }
+  # Listing with its own plugin (40ServidoresMC): set in its config comandosCustom: ["votos simular {0} 40servidoresmc"]
+  40servidoresmc: { name: "40ServidoresMC", url: "Vote, then run /vote40", service-name: "40ServidoresMC", cooldown-hours: 24, enabled: false }
 
 timezone: America/Santiago   # el dia de la racha y la semana (lunes) se miden aqui
 rate-limit-per-minute: 30    # tope global de votos procesados por minuto (el resto se descarta y se loguea)

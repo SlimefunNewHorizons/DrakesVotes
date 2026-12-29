@@ -1,0 +1,29 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Fetch sBank API
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download v1.5.0 --repo SlimefunNewHorizons/sbank --pattern sBank-1.5.0.jar --dir "$RUNNER_TEMP"
+      - name: Build
+        run: mvn -B -ntp package -Dsbank.jar="$RUNNER_TEMP/sBank-1.5.0.jar"
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" target/DrakesVotes-*.jar --title "DrakesVotes $GITHUB_REF_NAME" --generate-notes
