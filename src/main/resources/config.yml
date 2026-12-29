@@ -42,5 +42,6 @@ weekly-all-sites:
 
 messages:
   vote: "&6[Votos] &aGracias por votar en &e{site}&a! +&e{money}&a dragmas y premios. Racha: &e{streak}&a dia(s). / Thanks for voting! Streak: &e{streak}"
+  pending: "&6[Votos] &eTus objetos/llaves quedan pendientes hasta que entres a una modalidad Slimefun (Survival/OneBlock/SkyBlock/OneChunk). / Your items/keys are pending until you enter a Slimefun modality."
   streak: "&6[Votos] &dBonus de racha de {streak} dias! / {streak}-day streak bonus!"
   weekly: "&6[Votos] &bVotaste en todos los sitios esta semana: bonus! / Voted on every site this week: bonus!"

@@ -147,13 +147,22 @@ public final class DrakesVotes extends JavaPlugin implements Listener {
         // pago: todo se registra antes de entregar (idempotente aunque falle algo despues)
         List<String> pend = new ArrayList<>(data.getStringList(u + ".pending"));
         Player p = op.getPlayer();
-        if (p == null) pend.addAll(cmds);
+        boolean inSlimefun = p != null && isSlimefunModality(com.spearforge.sBank.model.Modality.of(p.getWorld().getName()));
+        if (!inSlimefun) pend.addAll(cmds);
         data.set(u + ".pending", pend);
         save();
         String where = credit(op, name, money);
-        if (p != null) for (String c : cmds) run(c, name);
+        if (inSlimefun) for (String c : cmds) run(c, name);
         msg(op, "vote", site, streak, money);
-        getLogger().info("voto OK " + name + " " + siteId + " racha=" + streak + " dinero=" + money + "@" + where + " cmds=" + cmds.size() + (p == null ? " (pendientes: offline)" : ""));
+        if (p != null && !inSlimefun && !cmds.isEmpty()) {
+            String pendingMsg = getConfig().getString("messages.pending",
+                    "&6[Votos] &eTus objetos/llaves quedan pendientes hasta que entres a una modalidad Slimefun (Survival/OneBlock/SkyBlock/OneChunk). / Your items/keys are pending until you enter a Slimefun modality.");
+            if (!pendingMsg.isEmpty()) {
+                p.sendMessage(ChatColor.translateAlternateColorCodes('&', pendingMsg));
+            }
+        }
+        getLogger().info("voto OK " + name + " " + siteId + " racha=" + streak + " dinero=" + money + "@" + where + " cmds=" + cmds.size()
+                + (p == null ? " (pendientes: offline)" : (!inSlimefun && !cmds.isEmpty() ? " (pendientes: no-slimefun)" : "")));
     }
 
     private void remember(List<String> done, String vid) {
