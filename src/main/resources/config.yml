@@ -1,6 +1,8 @@
 # DrakesVotes: recompensas por voto con rachas. Los votos llegan por VotifierPlus (puerto 25571).
 # Nix: rellena url y service-name de cada sitio (service-name = el "serviceName" que el listado
 # envia por Votifier; mira el log "[DrakesVotes] servicio desconocido: X") y pon enabled: true.
+# Keep cooldown-hours below the real interval of the listing (20 for a daily site): a vote that arrives
+# seconds early would otherwise be discarded and could break the streak.
 # Solo cuentan para el bonus semanal los sitios enabled. /votos reload aplica cambios.
 sites:
   listado-1: { name: "Listado 1", url: "https://example.invalid/PLACEHOLDER-listado-1", service-name: "PLACEHOLDER1", cooldown-hours: 12, enabled: false }
@@ -8,7 +10,7 @@ sites:
   listado-3: { name: "Listado 3", url: "https://example.invalid/PLACEHOLDER-listado-3", service-name: "PLACEHOLDER3", cooldown-hours: 12, enabled: false }
   listado-4: { name: "Listado 4", url: "https://example.invalid/PLACEHOLDER-listado-4", service-name: "PLACEHOLDER4", cooldown-hours: 12, enabled: false }
   # Listing with its own plugin (40ServidoresMC): set in its config comandosCustom: ["votos simular {0} 40servidoresmc"]
-  40servidoresmc: { name: "40ServidoresMC", url: "Vote, then run /vote40", service-name: "40ServidoresMC", cooldown-hours: 24, enabled: false }
+  40servidoresmc: { name: "40ServidoresMC", url: "Vote, then run /vote40", service-name: "40ServidoresMC", cooldown-hours: 20, enabled: false }
 
 timezone: America/Santiago   # el dia de la racha y la semana (lunes) se miden aqui
 rate-limit-per-minute: 30    # tope global de votos procesados por minuto (el resto se descarta y se loguea)
